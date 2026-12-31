@@ -1,0 +1,47 @@
+[
+ {
+  "id": "rain",
+  "title": "雨夜档案",
+  "sub": "超级探员 · 第一季",
+  "desc": "十六桩旧案，从一场寿宴到一夜大雨，每桩都始于一个看似平常的日子。",
+  "cover": "assets/scene_mansion.jpg",
+  "stories": [
+   "s1",
+   "s2",
+   "s6",
+   "s7",
+   "s4",
+   "s8",
+   "s9",
+   "s10",
+   "case003",
+   "s11",
+   "s12",
+   "s13",
+   "s5",
+   "s14",
+   "s15",
+   "s16"
+  ]
+ },
+ {
+  "id": "oldtown",
+  "title": "旧城疑云",
+  "sub": "第二季 · 正式开放",
+  "desc": "老街、旧铺、没说出口的秘密。",
+  "cover": "assets/scenes/ot01_shop.jpg",
+  "stories": [
+   "ot01"
+  ]
+ },
+ {
+  "id": "north",
+  "title": "北境列车",
+  "sub": "番外篇 · 正式开放",
+  "desc": "一列开往北方的夜车，七名互不相识的乘客。",
+  "cover": "assets/scenes/nt01_sleeper.jpg",
+  "stories": [
+   "nt01"
+  ]
+ }
+]

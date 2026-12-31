@@ -1,0 +1,17 @@
+{
+  "pages": [
+    { "path": "pages/home/home", "style": { "navigationBarTitleText": "超级探员" } },
+    { "path": "pages/login/login", "style": { "navigationBarTitleText": "探员登录" } },
+    { "path": "pages/case-detail/case-detail", "style": { "navigationBarTitleText": "案件详情" } },
+    { "path": "pages/comic/comic", "style": { "navigationBarTitleText": "案件序幕" } },
+    { "path": "pages/investigate/investigate", "style": { "navigationBarTitleText": "现场调查" } },
+    { "path": "pages/deduce/deduce", "style": { "navigationBarTitleText": "提交指控" } },
+    { "path": "pages/trial/trial", "style": { "navigationBarTitleText": "当庭裁决" } },
+    { "path": "pages/verdict/verdict", "style": { "navigationBarTitleText": "真相复盘" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarBackgroundColor": "#16283c",
+    "backgroundColor": "#f3eee1"
+  }
+}

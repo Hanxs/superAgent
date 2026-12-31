@@ -1,0 +1,33 @@
+# 超级探员后端 API 容器。单独一个 compose 文件，不动这台机器上已有的 siyu-im / app-* / english-notebook 项目。
+# 用法（在 ECS 上，源码放到 /root/superAgent）：
+#   docker compose -f compose.api.yml up -d --build super-api
+name: super-agent
+
+services:
+  super-api:
+    build: ./../server
+    image: super-agent-api:latest
+    container_name: super-api
+    restart: unless-stopped
+    # 口令、库名、开发态固定码都来自 deploy/mysql-setup-docker.sh 生成的 /etc/super-agent/db.env
+    env_file:
+      - /etc/super-agent/db.env
+    environment:
+      # 容器里的 127.0.0.1 是它自己；MySQL 在宿主机发布的 3306 上，走 docker0 网关
+      MYSQL_HOST: host.docker.internal
+      MYSQL_PORT: "3306"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # 案件图片/配音走 /assets 静态目录；DB 里存的是相对路径 assets/...，前端拼 API 基址
+    volumes:
+      - /root/superAgent/server/data/assets:/app/data/assets:ro
+    # 只给本机 nginx 用，不对公网开
+    ports:
+      - "127.0.0.1:3001:3001"
+    mem_limit: 256m
+    cpus: 1
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

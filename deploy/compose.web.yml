@@ -1,0 +1,25 @@
+# 超级探员公网入口（nginx 容器）。参照 danci-cat/english-web.conf 的双入口模式：
+#   8443  自签证书，还没域名时手机直连 IP 用（安全组控制）。
+#   8080  明文 HTTP，只绑 docker0 网关 172.17.0.1，给外层反代回源用。
+# 用法：bash tls/make-selfsigned.sh <IP> && docker compose -f compose.web.yml up -d
+name: super-agent-web
+
+services:
+  super-web:
+    image: nginx:1.27-alpine
+    container_name: super-web
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - /etc/super-agent/tls:/etc/nginx/tls:ro
+      # 挂目录而不是单个 .conf：bind mount 认 inode，rsync 换文件不重启会停在旧内容
+      - /root/superAgent/deploy/nginx:/etc/nginx/conf.d:ro
+      # H5 站点根（build:h5 产物 rsync 到这里）
+      - /var/www/super-agent/h5:/var/www/h5:ro
+    mem_limit: 64m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

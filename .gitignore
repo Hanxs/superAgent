@@ -1,0 +1,8 @@
+node_modules/
+dist/
+unpackage/
+.env
+*.log
+.DS_Store
+# 大体积二进制资源不入库（122MB 图片+配音；部署时 rsync 到 server/data/assets）
+server/data/assets/

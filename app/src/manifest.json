@@ -1,0 +1,20 @@
+{
+  "name": "超级探员",
+  "appid": "",
+  "description": "侦探推理游戏：勘查现场、建立矛盾、庭审指控",
+  "versionName": "0.1.0",
+  "versionCode": "1",
+  "vueVersion": "3",
+  "app-plus": {
+    "usingComponents": true,
+    "nvueStyleCompiler": "uni-app"
+  },
+  "h5": {
+    "title": "超级探员",
+    "router": { "mode": "hash" }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": { "urlCheck": false }
+  }
+}
