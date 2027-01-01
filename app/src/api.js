@@ -16,10 +16,11 @@ export function clearToken() {
   uni.removeStorageSync('sa_token')
 }
 
-export function request(path, { method = 'GET', body } = {}) {
+export function request(path, { method = 'GET', body, base } = {}) {
+  const prefix = base !== undefined ? base : BASE
   return new Promise((resolve, reject) => {
     uni.request({
-      url: BASE + path,
+      url: prefix + path,
       method,
       data: body,
       timeout: 15000,

@@ -24,6 +24,16 @@ export function buildApp() {
     })
   }
 
+  // 静态资源：APP 热更新 wgt 包（版本每次不同，不强缓存）
+  if (config.wgtDir) {
+    app.register(fastifyStatic, {
+      root: config.wgtDir,
+      prefix: '/wgt/',
+      decorateReply: false,
+      maxAge: '0',
+    })
+  }
+
   app.decorateRequest('user', null)
 
   // 全局可选鉴权：带有效 token 就挂 req.user（bootstrap 等登录/游客都能看的接口依赖它）

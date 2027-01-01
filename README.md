@@ -17,7 +17,7 @@ deploy/   compose.api.yml(API 容器) + compose.web.yml(nginx) + mysql-setup-doc
 ## 数据库
 
 库名 `super_agent`（部署时由 deploy/mysql-setup-docker.sh 创建，开发环境手动建）。
-核心表：users / auth_codes / auth_tokens / cases / runs / trial_results / ratings / solves。
+核心表：users / auth_codes / auth_tokens / cases / runs / trial_results / ratings / solves / app_versions。
 
 ## 本地开发
 
@@ -52,3 +52,21 @@ docker compose -f compose.web.yml up -d
 ```
 
 API 只发布在 127.0.0.1:3001，公网仅 nginx 8443（HTTPS）。
+
+## APP 热更新（wgt）
+
+适用纯 JS/资源变更；原生插件或编译器大版本变更需整包（apkUrl 引导下载/商店）。
+
+```bash
+# 1. 改 manifest.json 的 versionName/versionCode（递增）
+# 2. 打 wgt 包（构建 App 资源并压缩；产物直接落到 server/data/wgt/）
+cd app && npm run build:wgt
+# 3. 发布（x-admin-key 与 server 的 ADMIN_KEY 一致；force=1 强制更新，minCode 设强制门槛）
+curl -X POST https://<api>/api/app/version -H "x-admin-key: $ADMIN_KEY" \
+  -H 'content-type: application/json' \
+  -d '{"versionName":"0.2.0","versionCode":2,"wgtUrl":"/wgt/super-agent_0.2.0_2.wgt","notes":"修复庭审评分"}'
+# 回滚：同参数再 POST 一次，status:"offline" 即下线该版本
+```
+
+App 端启动时（App.vue → game/updater.js）自动检查，旧客户端弹窗 → 下载 wgt → plus.runtime.install → 重启。
+App 端打包前记得把 updater.js 顶部的 APP_API_BASE 改成线上 API 地址。

@@ -1,6 +1,7 @@
 import { authPreHandler, sendCode, loginByPhone, normalizePhone, publicUser } from './auth.js'
 import { registerCaseRoutes } from './cases.js'
 import { registerRunRoutes } from './runs.js'
+import { registerAppUpdateRoutes } from './appupdate.js'
 import { query, one } from './db.js'
 
 export function registerRoutes(app) {
@@ -38,4 +39,5 @@ export function registerRoutes(app) {
 
   registerCaseRoutes(app, authPreHandler)
   registerRunRoutes(app, authPreHandler)
+  registerAppUpdateRoutes(app)
 }

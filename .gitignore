@@ -6,3 +6,5 @@ unpackage/
 .DS_Store
 # 大体积二进制资源不入库（122MB 图片+配音；部署时 rsync 到 server/data/assets）
 server/data/assets/
+# APP 热更新 wgt 包不入库（部署时随包上传 server/data/wgt）
+server/data/wgt/

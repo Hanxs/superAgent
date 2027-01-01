@@ -26,4 +26,8 @@ export const config = {
 
   // 静态资源目录（场景图/人物像/配音）
   assetsDir: process.env.ASSETS_DIR || new URL('../data/assets/', import.meta.url).pathname,
+
+  // APP 热更新
+  wgtDir: process.env.WGT_DIR || new URL('../data/wgt/', import.meta.url).pathname,
+  adminKey: process.env.ADMIN_KEY || 'super-admin-dev',
 }

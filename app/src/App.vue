@@ -1,7 +1,11 @@
 <script>
+import { checkUpdate } from './game/updater.js'
+
 export default {
   onLaunch() {
     console.log('超级探员 onLaunch')
+    // App 端启动时检查热更新（wgt 静默升级；H5/小程序自动跳过）
+    checkUpdate()
   },
 }
 </script>
