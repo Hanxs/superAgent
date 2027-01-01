@@ -7,7 +7,29 @@
   "vueVersion": "3",
   "app-plus": {
     "usingComponents": true,
-    "nvueStyleCompiler": "uni-app"
+    "nvueStyleCompiler": "uni-app",
+    "distribute": {
+      "icons": {
+        "android": {
+          "hdpi": "static/icons/72x72.png",
+          "xhdpi": "static/icons/96x96.png",
+          "xxhdpi": "static/icons/144x144.png",
+          "xxxhdpi": "static/icons/192x192.png"
+        }
+      },
+      "android": {
+        "packagename": "xuxin.superagent.detective",
+        "minSdkVersion": 23,
+        "targetSdkVersion": 34,
+        "permissions": [],
+        "excludePermissions": [
+          "<uses-permission android:name=\"android.permission.READ_PHONE_STATE\"/>",
+          "<uses-permission android:name=\"android.permission.READ_MEDIA_VIDEO\"/>",
+          "<uses-permission android:name=\"android.permission.READ_MEDIA_VISUAL_USER_SELECTED\"/>",
+          "<uses-permission android:name=\"android.permission.INSTALL_PACKAGES\"/>"
+        ]
+      }
+    }
   },
   "h5": {
     "title": "超级探员",

@@ -8,3 +8,5 @@ unpackage/
 server/data/assets/
 # APP 热更新 wgt 包不入库（部署时随包上传 server/data/wgt）
 server/data/wgt/
+# APK/wgt 产物、打包日志与签名证书不入库
+output/

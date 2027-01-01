@@ -1,0 +1,21 @@
+{
+    "version": "1",
+    "prompt": "template",
+    "title": "服务协议和隐私政策",
+    "message": "　　请你务必审慎阅读、充分理解「服务协议」和「隐私政策」各条款，包括但不限于：为了向你提供侦探推理游戏服务，我们需要收集你的手机号用于登录；你的对局进度、庭审记录与案件评价会保存在我们的服务器，用于跨设备同步与复盘。<br/>　　本游戏不收集你的位置、通讯录等敏感信息。你可随时在游戏中删除你的评价。如你同意，请点击「同意并接受」开始使用。",
+    "buttonAccept": "同意并接受",
+    "buttonRefuse": "暂不同意",
+    "second": {
+        "title": "确认提示",
+        "message": "　　进入应用前，你需要先同意隐私政策。不同意将无法使用本应用。",
+        "buttonAccept": "同意并继续",
+        "buttonRefuse": "退出应用"
+    },
+    "styles": {
+        "backgroundColor": "#f3eee1",
+        "borderRadius": "24rpx",
+        "titleFontSize": "34rpx",
+        "messageFontSize": "26rpx",
+        "buttonFontSize": "30rpx"
+    }
+}
